@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athwika Lakshmi Tulasi Gade - Ocean Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Ocean Background with Multiple Layers */
+        .ocean-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            background: linear-gradient(180deg, 
+                #000814 0%,    /* Deep ocean night */
+                #001d3d 15%,   /* Deep blue */
+                #003566 30%,   /* Navy blue */
+                #0077b6 50%,   /* Ocean blue */
+                #00b4d8 70%,   /* Light blue */
+                #90e0ef 85%,   /* Cyan */
+                #caf0f8 100%   /* Light surface */
+            );
+            animation: ocean-flow 30s ease infinite;
+        }
+        
+        .ocean-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 40%, rgba(0, 150, 255, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 30% 80%, rgba(100, 200, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 10%, rgba(0, 255, 200, 0.08) 0%, transparent 40%);
+            animation: underwater-current 25s ease-in-out infinite;
+        }
+        
+        .ocean-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 70%),
+                radial-gradient(circle at 80% 70%, rgba(100, 255, 255, 0.05) 0%, transparent 60%),
+                radial-gradient(circle at 20% 60%, rgba(0, 200, 255, 0.08) 0%, transparent 50%);
+            animation: ocean-shimmer 35s ease-in-out infinite reverse;
+        }
+        
+        @keyframes ocean-flow {
+            0%, 100% { 
+                background-position: 0% 50%;
+                filter: hue-rotate(0deg);
+            }
+            25% { 
+                background-position: 100% 25%;
+                filter: hue-rotate(10deg);
+            }
+            50% { 
+                background-position: 100% 100%;
+                filter: hue-rotate(20deg);
+            }
+            75% { 
+                background-position: 0% 75%;
+                filter: hue-rotate(10deg);
+            }
+        }
+        
+        @keyframes underwater-current {
+            0%, 100% {
+                transform: translate(0px, 0px) rotate(0deg);
+                opacity: 0.7;
+            }
+            33% {
+                transform: translate(20px, -15px) rotate(2deg);
+                opacity: 0.5;
+            }
+            66% {
+                transform: translate(-15px, 10px) rotate(-1deg);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes ocean-shimmer {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.4;
+            }
+            50% {
+                transform: scale(1.1) rotate(180deg);
+                opacity: 0.6;
+            }
+        }
+        
+        /* Floating Bubbles */
+        .bubbles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -8;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(100, 200, 255, 0.4));
+            box-shadow: 
+                inset 0 0 20px rgba(255, 255, 255, 0.4),
+                0 0 30px rgba(100, 200, 255, 0.3),
+                0 0 50px rgba(0, 150, 255, 0.1);
+            animation: bubble-float linear infinite;
+        }
+        
+        @keyframes bubble-float {
+            0% {
+                transform: translateY(100vh) translateX(0px) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(10px) scale(0.5) rotate(45deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-20px) scale(1) rotate(180deg);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) translateX(30px) scale(0.8) rotate(315deg);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(50px) scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Different bubble sizes and timings */
+        .bubble:nth-child(1) { left: 5%; width: 20px; height: 20px; animation-delay: 0s; animation-duration: 15s; }
+        .bubble:nth-child(2) { left: 15%; width: 12px; height: 12px; animation-delay: 3s; animation-duration: 18s; }
+        .bubble:nth-child(3) { left: 25%; width: 28px; height: 28px; animation-delay: 6s; animation-duration: 12s; }
+        .bubble:nth-child(4) { left: 35%; width: 8px; height: 8px; animation-delay: 9s; animation-duration: 22s; }
+        .bubble:nth-child(5) { left: 45%; width: 16px; height: 16px; animation-delay: 12s; animation-duration: 16s; }
+        .bubble:nth-child(6) { left: 55%; width: 35px; height: 35px; animation-delay: 15s; animation-duration: 14s; }
+        .bubble:nth-child(7) { left: 65%; width: 24px; height: 24px; animation-delay: 18s; animation-duration: 20s; }
+        .bubble:nth-child(8) { left: 75%; width: 10px; height: 10px; animation-delay: 21s; animation-duration: 25s; }
+        .bubble:nth-child(9) { left: 85%; width: 18px; height: 18px; animation-delay: 24s; animation-duration: 17s; }
+        .bubble:nth-child(10) { left: 95%; width: 32px; height: 32px; animation-delay: 27s; animation-duration: 13s; }
+        
+        /* Animated Ocean Waves */
+        .ocean-waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            z-index: -5;
+            pointer-events: none;
+        }
+        
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 120px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' fill='%2300b4d8' opacity='0.4'/%3E%3C/svg%3E") repeat-x;
+            animation: wave-movement 12s linear infinite;
+        }
+        
+        .wave:nth-child(2) {
+            bottom: 20px;
+            animation: wave-movement 20s linear infinite reverse;
+            opacity: 0.6;
+        }
+        
+        .wave:nth-child(3) {
+            bottom: 35px;
+            animation: wave-movement 25s linear infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes wave-movement {
+            0% { transform: translateX(0px); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Ocean-themed Section Backgrounds with Better Contrast */
+        .ocean-surface {
+            background: linear-gradient(135deg, 
+                rgba(173, 216, 230, 0.95) 0%,
+                rgba(135, 206, 235, 0.98) 50%,
+                rgba(100, 149, 237, 0.95) 100%
+            );
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 100, 150, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .deep-ocean {
+            background: linear-gradient(135deg, 
+                rgba(25, 25, 112, 0.95) 0%,
+                rgba(0, 100, 150, 0.98) 50%,
+                rgba(70, 130, 180, 0.95) 100%
+            );
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(135, 206, 235, 0.4);
+            box-shadow: 
+                0 12px 40px rgba(0, 50, 100, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .coral-reef {
+            background: linear-gradient(135deg, 
+                rgba(255, 160, 122, 0.95) 0%,
+                rgba(255, 127, 80, 0.98) 25%,
+                rgba(100, 149, 237, 0.95) 75%,
+                rgba(135, 206, 235, 0.98) 100%
+            );
+            backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 10px 35px rgba(255, 100, 50, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        
+        .underwater-cave {
+            background: linear-gradient(135deg, 
+                rgba(47, 79, 79, 0.95) 0%,
+                rgba(25, 25, 112, 0.98) 40%,
+                rgba(70, 130, 180, 0.95) 100%
+            );
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(135, 206, 235, 0.4);
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 50, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .shallow-water {
+            background: linear-gradient(135deg, 
+                rgba(240, 248, 255, 0.95) 0%,
+                rgba(176, 224, 230, 0.98) 30%,
+                rgba(135, 206, 235, 0.95) 70%,
+                rgba(100, 149, 237, 0.98) 100%
+            );
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 
+                0 6px 25px rgba(100, 150, 200, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        .kelp-forest {
+            background: linear-gradient(135deg, 
+                rgba(46, 125, 50, 0.95) 0%,
+                rgba(27, 94, 32, 0.98) 25%,
+                rgba(100, 149, 237, 0.95) 75%,
+                rgba(135, 206, 235, 0.98) 100%
+            );
+            backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 10px 35px rgba(50, 100, 50, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Enhanced Text Colors for Better Readability */
+        .text-section-dark {
+            color: #1a365d;
+        }
+        
+        .text-section-light {
+            color: #2d3748;
+        }
+        
+        .text-card-dark {
+            color: #2c5282;
+        }
+        
+        .text-card-light {
+            color: #4a5568;
+        }
+
+        /* Ocean Text Gradient - Enhanced */
+        .ocean-text-gradient {
+            background: linear-gradient(135deg, #1e40af, #0891b2, #0284c7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .ocean-text-gradient-alt {
+            background: linear-gradient(135deg, #dc2626, #ea580c, #d97706);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .ocean-text-gradient-green {
+            background: linear-gradient(135deg, #047857, #059669, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        /* Hover Effects */
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 119, 182, 0.3);
+        }
+        
+        .transition-all {
+            transition: all 0.4s ease;
+        }
+        
+        /* Glass Navigation */
+        .nav-glass {
+            background: rgba(0, 53, 102, 0.1);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(144, 224, 239, 0.1);
+        }
+        
+        /* Skill Progress Animation */
+        .skill-bar {
+            background: linear-gradient(90deg, #0077b6, #00b4d8, #90e0ef);
+            border-radius: 10px;
+            height: 6px;
+            position: relative;
+            overflow: hidden;
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+        
+        .skill-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body class="text-white">
+    
+    <!-- Ocean Background -->
+    <div class="ocean-background"></div>
+    
+    <!-- Ocean Waves -->
+    <div class="ocean-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    
+    <!-- Floating Bubbles -->
+    <div class="bubbles-container">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 nav-glass">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="text-xl font-bold text-white">
+                    <i class="fas fa-anchor mr-2 text-cyan-300"></i>Athwika Gade
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Home</a>
+                    <a href="#about" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">About</a>
+                    <a href="#skills" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Skills</a>
+                    <a href="#experience" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Experience</a>
+                    <a href="#education" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Education</a>
+                    <a href="#projects" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Projects</a>
+                    <a href="#certifications" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Certifications</a>
+                    <a href="#contact" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Contact</a>
+                </div>
+                <button id="mobile-menu-toggle" class="md:hidden text-white p-2 rounded-lg hover:bg-white hover:bg-opacity-10">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden py-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="#home" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Home</a>
+                    <a href="#about" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">About</a>
+                    <a href="#skills" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Skills</a>
+                    <a href="#experience" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Experience</a>
+                    <a href="#education" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Education</a>
+                    <a href="#projects" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Projects</a>
+                    <a href="#certifications" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Certifications</a>
+                    <a href="#contact" class="text-white hover:text-cyan-300 transition-colors px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-10">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center text-center text-white px-4 pt-20">
+        <div class="max-w-5xl mx-auto">
+            <div class="animate-float mb-10">
+                <div class="relative mx-auto w-60 h-60">
+                    <img src="C:\Users\athwi\OneDrive\Folder\OneDrive\Desktop\athwikaG.jpg"
+                         alt="Athwika Lakshmi Tulasi Gade" 
+                         class="w-60 h-60 rounded-full mx-auto border-6 border-white shadow-2xl object-cover object-center">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400 via-transparent to-blue-400 opacity-20 animate-pulse"></div>
+                    <div class="absolute inset-0 rounded-full border-4 border-cyan-300 shadow-xl"></div>
+                    <div class="absolute -bottom-2 -right-2 w-16 h-16 bg-gradient-to-r from-green-400 to-green-500 rounded-full flex items-center justify-center border-4 border-white">
+                        <i class="fas fa-check text-white text-lg"></i>
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-cyan-200 to-blue-200 bg-clip-text text-transparent drop-shadow-lg">
+                Athwika Lakshmi Tulasi Gade
+            </h1>
+            <p class="text-2xl md:text-3xl mb-4 text-cyan-100 font-semibold">Computer Science Graduate</p>
+            <p class="text-lg md:text-xl mb-6 text-blue-200 max-w-4xl mx-auto leading-relaxed">
+                AI/ML specialist with hands-on experience in LLM-based applications and data pipeline development. 
+                Passionate about deploying reliable AI solutions in healthcare and real-world domains.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center mb-12">
+                <a href="#contact" class="bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-10 py-4 rounded-full font-semibold hover:shadow-2xl transform hover:scale-105 transition-all border-2 border-cyan-300">
+                    <i class="fas fa-download mr-2"></i>Download Resume
+                </a>
+                <a href="#contact" class="border-3 border-white text-white px-10 py-4 rounded-full font-semibold hover:bg-white hover:text-blue-900 transition-all backdrop-blur-sm bg-white bg-opacity-10">
+                    <i class="fas fa-envelope mr-2"></i>Get In Touch
+                </a>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-lg text-cyan-100 mb-6 font-medium">📍 Pittsburg, KS | 📞 (620) 719-9076</p>
+                <div class="flex justify-center space-x-8">
+                    <a href="mailto:athwikagade1114@gmail.com" class="text-white hover:text-cyan-300 text-3xl transition-colors hover:scale-110 transform bg-white bg-opacity-20 p-3 rounded-full backdrop-blur-sm">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/athwika/" class="text-white hover:text-cyan-300 text-3xl transition-colors hover:scale-110 transform bg-white bg-opacity-20 p-3 rounded-full backdrop-blur-sm">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Ocean Surface Effect -->
+    <section id="about" class="py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="ocean-surface rounded-3xl p-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold mb-4 ocean-text-gradient">
+                        <i class="fas fa-user-graduate mr-3"></i>Know more About Me 
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 mx-auto"></div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="shallow-water p-8 rounded-2xl text-section-dark mb-8 border-2 border-white">
+                        <p class="text-xl leading-relaxed font-medium mb-6 text-gray-800">
+                            I’m Athwika Gade, a Computer Science graduate with a strong focus on Artificial Intelligence and Machine Learning.
+My journey began in 2023 with two AICTE virtual internships — one in AI/ML, where I explored NLP, computer vision, and predictive analytics using AWS, and another in Intelligent Automation, where I worked with UiPath to automate business processes and learned process mining techniques.<br>
+<br>Building on that foundation, I joined Fox Trading Solutions in early 2025 as a Machine Learning Engineer Intern. <br>There, I delivered three end-to-end projects — Diabetes Prediction, Human Activity Recognition, and Bike Sharing Demand Forecasting — gaining hands-on experience in data preprocessing, feature engineering, model training, and performance tuning.<br>
+<br>Currently, I’m working as an AI Intern at Personifwy, where I’m developing and optimizing machine learning models, enhancing accuracy through advanced feature engineering, and researching prompt-based methods to process unstructured clinical text.
+
+<br><br>Across all these experiences, I’ve developed strong skills in Python, Scikit-learn, AWS cloud services, and RPA tools, along with the ability to take a project from raw data to a deployment-ready solution. My goal is to contribute to innovative AI solutions that create real-world impact — especially in domains like healthcare and automation.
+                        </p>
+                        <div class="grid md:grid-cols-3 gap-6 mt-8">
+                            <div class="text-center bg-white bg-opacity-50 p-4 rounded-lg">
+                                <div class="text-3xl text-yellow-600 mb-2">🏆</div>
+                                <h3 class="font-semibold text-lg text-gray-800">Honors Student</h3>
+                                <p class="text-sm text-gray-700">All A Scholastic honors, Magna Cum Laude, deans Scholastic honors</p>
+                            </div>
+                            <div class="text-center bg-white bg-opacity-50 p-4 rounded-lg">
+                                <div class="text-3xl text-blue-600 mb-2">🎯</div>
+                                <h3 class="font-semibold text-lg text-gray-800">GPA: 3.91</h3>
+                                <p class="text-sm text-gray-700">Pittsburg State University</p>
+                            </div>
+                            <div class="text-center bg-white bg-opacity-50 p-4 rounded-lg">
+                                <div class="text-3xl text-purple-600 mb-2">🌟</div>
+                                <h3 class="font-semibold text-lg text-gray-800">Tau Sigma NHS</h3>
+                                <p class="text-sm text-gray-700">National Honor Society Member</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section - Deep Ocean Effect -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="deep-ocean rounded-3xl p-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold mb-4 text-white">
+                        <i class="fas fa-cogs mr-3"></i>Technical Skills
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Programming Languages -->
+                    <div class="underwater-cave p-8 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-code text-5xl text-green-400 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-cyan-300">Programming Languages</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-200">Python</span>
+                                <span class="text-cyan-300">Expert</span>
+                            </div>
+                            <div class="skill-bar w-full" data-width="95"></div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-200">Java</span>
+                                <span class="text-cyan-300">Advanced</span>
+                            </div>
+                            <div class="skill-bar w-full" data-width="85"></div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-200">JavaScript</span>
+                                <span class="text-cyan-300">Proficient</span>
+                            </div>
+                            <div class="skill-bar w-full" data-width="80"></div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-200">C#</span>
+                                <span class="text-cyan-300">Intermediate</span>
+                            </div>
+                            <div class="skill-bar w-full" data-width="75"></div>
+                        </div>
+                    </div>
+
+                    <!-- AI/ML & Frameworks -->
+                    <div class="coral-reef p-8 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-brain text-5xl text-purple-500 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-orange-600">AI/ML & Frameworks</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-800">
+                            <li class="flex items-center">
+                                <i class="fas fa-robot text-purple-500 mr-3"></i>
+                                <span>PyTorch & TensorFlow</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-database text-blue-500 mr-3"></i>
+                                <span>Spark & SnowFlake</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-server text-green-500 mr-3"></i>
+                                <span>NodeJS & Pandas</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-language text-orange-500 mr-3"></i>
+                                <span>LLM & Gen AI</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-cube text-cyan-500 mr-3"></i>
+                                <span>Docker & .NET</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Cloud & Tools -->
+                    <div class="ocean-surface p-8 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-cloud text-5xl text-blue-500 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-blue-700">Cloud & Development Tools</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-800">
+                            <li class="flex items-center">
+                                <i class="fab fa-aws text-orange-500 mr-3"></i>
+                                <span>AWS Cloud Platform</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fab fa-microsoft text-blue-500 mr-3"></i>
+                                <span>Microsoft Azure</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-palette text-purple-500 mr-3"></i>
+                                <span>Figma (UX/UI Design)</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fab fa-git-alt text-red-500 mr-3"></i>
+                                <span>Git & Version Control</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-cogs text-gray-600 mr-3"></i>
+                                <span>APIs & Agile</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Databases -->
+                    <div class="shallow-water p-8 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-database text-5xl text-green-600 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-green-700">Databases & Analytics</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-800">
+                            <li class="flex items-center">
+                                <i class="fas fa-table text-blue-500 mr-3"></i>
+                                <span>MySQL & MongoDB</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-chart-bar text-green-500 mr-3"></i>
+                                <span>DBMS & Data Mining</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-elephant text-yellow-600 mr-3"></i>
+                                <span>Hadoop (Basic)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Development Areas -->
+                    <div class="kelp-forest p-8 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-laptop-code text-5xl text-indigo-500 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-green-700">Development Areas</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-800">
+                            <li class="flex items-center">
+                                <i class="fas fa-robot text-purple-500 mr-3"></i>
+                                <span>AI & Machine Learning</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-layer-group text-blue-500 mr-3"></i>
+                                <span>Full Stack Development</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-mobile-alt text-green-500 mr-3"></i>
+                                <span>Mobile Development</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-network-wired text-orange-500 mr-3"></i>
+                                <span>Deep Learning & IT</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div class="underwater-cave p-8 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-6">
+                            <i class="fas fa-lightbulb text-5xl text-yellow-400 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-cyan-300">Soft Skills</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-200">
+                            <li class="flex items-center">
+                                <i class="fas fa-edit text-cyan-400 mr-3"></i>
+                                <span>Written Communication</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-chart-line text-green-400 mr-3"></i>
+                                <span>Analytical Thinking</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-puzzle-piece text-purple-400 mr-3"></i>
+                                <span>Critical Problem Solving</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-calculator text-orange-400 mr-3"></i>
+                                <span>Quantitative Analysis</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section - Coral Reef Effect -->
+    <section id="experience" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="coral-reef rounded-3xl p-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold mb-4 text-orange-800">
+                        <i class="fas fa-briefcase mr-3"></i>Professional Experience
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-orange-400 to-red-500 mx-auto"></div>
+                </div>
+                
+                <div class="space-y-8">
+
+                    <div class="shallow-water p-8 rounded-2xl hover-lift transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-700 mb-2">Jr. Machine Learning Engineer </h3>
+                                <p class="text-lg text-orange-600 font-semibold">Connex AI</p>
+                            </div>
+                            <div class="text-gray-700 font-medium">
+                                <i class="fas fa-calendar mr-2"></i>Sep 2025 - Present
+                            </div>
+                        </div>
+                        <div class="text-gray-800">
+                            <p class="text-lg">Currently working as a Machine Learning Engineer , focusing on AI-driven solutions and building RAG systems.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Intern at Personifwy -->
+                    <div class="shallow-water p-8 rounded-2xl hover-lift transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-700 mb-2">Artificial Intelligence Intern</h3>
+                                <p class="text-lg text-orange-600 font-semibold">Personifwy</p>
+                            </div>
+                            <div class="text-gray-700 font-medium">
+                                <i class="fas fa-calendar mr-2"></i>June 2025 - August 2025
+                            </div>
+                        </div>
+                        <div class="text-gray-800">
+                            <p class="text-lg">Worked as an AI Intern, focusing on AI-driven solutions and data analytics.</p>
+                        </div>
+                    </div>
+
+                    <!-- ML Engineer at Fox Trading -->
+                    <div class="ocean-surface p-8 rounded-2xl hover-lift transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-700 mb-2">Machine Learning Engineer Intern</h3>
+                                <p class="text-lg text-blue-600 font-semibold">Fox Trading Solutions</p>
+                            </div>
+                            <div class="text-gray-700 font-medium">
+                                <i class="fas fa-calendar mr-2"></i>March 2025 - May 2025
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-gray-800">
+                            <li class="flex items-start">
+                                <i class="fas fa-cogs text-blue-500 mr-3 mt-1"></i>
+                                <span>Built and optimized data processing pipelines to support machine learning workflows using Python and SQL</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-chart-bar text-green-500 mr-3 mt-1"></i>
+                                <span>Performed data preprocessing and feature engineering to enhance model accuracy using data analytics</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Intelligent Automation Virtual Internship -->
+                    <div class="kelp-forest p-8 rounded-2xl hover-lift transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-green-700 mb-2">Intelligent Automation Virtual Internship</h3>
+                                <p class="text-lg text-green-600 font-semibold">AICTE</p>
+                            </div>
+                            <div class="text-gray-700 font-medium">
+                                <i class="fas fa-calendar mr-2"></i>Sep 2023 - Nov 2023
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-gray-800">
+                            <li class="flex items-start">
+                                <i class="fas fa-robot text-purple-500 mr-3 mt-1"></i>
+                                <span>Learned how to Develop and deploy AI-driven automation solutions using RPA tools like UiPath to optimize business processes</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-search text-orange-500 mr-3 mt-1"></i>
+                                <span>Utilized process and task mining techniques to identify and improve operational inefficiencies</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-users text-blue-500 mr-3 mt-1"></i>
+                                <span>Collaborated in team environment to analyze business process management and suggest automation strategies</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- AIML Virtual Internship -->
+                    <div class="underwater-cave p-8 rounded-2xl hover-lift transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-cyan-300 mb-2">AIML Virtual Internship</h3>
+                                <p class="text-lg text-cyan-400 font-semibold">AICTE</p>
+                            </div>
+                            <div class="text-gray-300 font-medium">
+                                <i class="fas fa-calendar mr-2"></i>May 2023 - July 2023
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-gray-200">
+                            <li class="flex items-start">
+                                <i class="fas fa-language text-green-400 mr-3 mt-1"></i>
+                                <span>Trained on how to Develope skills in Natural Language Processing (NLP) and computer vision through AWS AI-ML Virtual Internship</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-chart-line text-blue-400 mr-3 mt-1"></i>
+                                <span>Implemented predictive analytics using Amazon Web Services (AWS) technologies to enhance machine learning models</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-cloud text-purple-400 mr-3 mt-1"></i>
+                                <span>Contributed to cloud services projects, gaining hands-on experience in deploying AI solutions remotely</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section - Deep Ocean -->
+    <section id="education" class="py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="deep-ocean rounded-3xl p-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold mb-4 text-white">
+                        <i class="fas fa-graduation-cap mr-3"></i>Education
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto"></div>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Bachelor's Degree -->
+                    <div class="ocean-surface p-10 rounded-2xl text-center hover-lift transition-all">
+                        <i class="fas fa-university text-6xl text-blue-600 mb-6"></i>
+                        <h3 class="text-3xl font-bold mb-4 text-blue-800">Bachelors in Computer Science</h3>
+                        <p class="text-2xl text-blue-600 font-semibold mb-4">Pittsburg State University, Kansas, USA</p>
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <p class="text-lg text-gray-700"><strong>Duration:</strong> 2021 - 2025</p>
+                            </div>
+                            <div>
+                                <p class="text-lg text-gray-700"><strong>GPA:</strong> 3.91</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-center space-x-4">
+                            <span class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-semibold">Honors Student</span>
+                            <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold">Magna Cum Laude</span>
+                            <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">Tau Sigma NHS</span>
+                        </div>
+                    </div>
+
+                    <!-- High School -->
+                    <div class="shallow-water p-8 rounded-2xl text-center hover-lift transition-all">
+                        <i class="fas fa-school text-4xl text-green-600 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3 text-green-700">High School</h3>
+                        <p class="text-xl text-green-600 font-semibold mb-3">Sri Vishnu Junior College, India</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-gray-700"><strong>Duration:</strong> 2019 - 2021</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-700"><strong>Percentage:</strong> 96%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section - Kelp Forest Effect -->
+    <section id="projects" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="kelp-forest rounded-3xl p-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold mb-4 text-white-800">
+                        <i class="fas fa-project-diagram mr-3"></i>Projects & Publications
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-green-400 to-blue-500 mx-auto"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Voice Control Virtual Assistant -->
+                    <div class="ocean-surface p-6 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-microphone text-4xl text-blue-600 mb-3"></i>
+                            <h3 class="text-xl font-bold text-blue-800 mb-2">Voice Control Virtual Assistant Using AI</h3>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">IJSREM Published</span>
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">AI-powered virtual assistant with voice recognition and natural language processing capabilities.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 text-xs rounded">AI/ML</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 text-xs rounded">NLP</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs rounded">Voice Recognition</span>
+                        </div>
+                    </div>
+
+                    <!-- Crop Yield Prediction -->
+                    <div class="shallow-water p-6 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-seedling text-4xl text-green-600 mb-3"></i>
+                            <h3 class="text-xl font-bold text-green-800 mb-2">Crop Yield Prediction using ML</h3>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">IJIRT Published</span>
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Machine learning model for predicting crop yields using exploratory data analysis techniques.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 text-xs rounded">Machine Learning</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 text-xs rounded">Data Analysis</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 text-xs rounded">Agriculture</span>
+                        </div>
+                    </div>
+
+                    <!-- ASL Detection -->
+                    <div class="underwater-cave p-6 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-hands text-4xl text-cyan-400 mb-3"></i>
+                            <h3 class="text-xl font-bold text-cyan-300 mb-2">American Sign Language Detection</h3>
+                            <span class="bg-cyan-100 text-cyan-800 px-3 py-1 rounded-full text-sm font-semibold">IJIRT Published</span>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-4">Deep learning model for real-time American Sign Language detection and translation.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 text-xs rounded">Deep Learning</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs rounded">Computer Vision</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 text-xs rounded">Accessibility</span>
+                        </div>
+                    </div>
+
+                    <!-- Crop Disease Prediction -->
+                    <div class="coral-reef p-6 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-leaf text-4xl text-orange-600 mb-3"></i>
+                            <h3 class="text-xl font-bold text-orange-800 mb-2">Crop Disease Prediction using Gemini AI</h3>
+                            <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-semibold">LLM Project</span>
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Advanced crop disease prediction system leveraging Gemini AI LLM for accurate diagnosis.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 text-xs rounded">LLM</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 text-xs rounded">Gemini AI</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 text-xs rounded">Agriculture</span>
+                        </div>
+                    </div>
+
+                    <!-- Health Hub -->
+                    <div class="ocean-surface p-6 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-heartbeat text-4xl text-red-600 mb-3"></i>
+                            <h3 class="text-xl font-bold text-red-800 mb-2">Health Hub Mobile Application</h3>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">Full Stack</span>
+                        </div>
+                        <p class="text-gray-700 text-sm mb-4">Comprehensive health management mobile application with frontend and backend integration.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 text-xs rounded">Mobile Dev</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 text-xs rounded">Healthcare</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 text-xs rounded">Full Stack</span>
+                        </div>
+                    </div>
+
+                    <!-- Additional Projects -->
+                    <div class="shallow-water p-6 rounded-2xl hover-lift transition-all">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-plus-circle text-4xl text-gray-600 mb-3"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Additional Projects</h3>
+                        </div>
+                        <ul class="text-sm text-gray-700 space-y-2">
+                            <li><i class="fas fa-dot-circle text-blue-500 mr-2"></i>Diabetes Disease Detection using ML</li>
+                            <li><i class="fas fa-dot-circle text-green-500 mr-2"></i>Human Action Detection</li>
+                            <li><i class="fas fa-dot-circle text-purple-500 mr-2"></i>Bike Sharing Demand Prediction</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Badges Section -->
+    <section id="certifications" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="ocean-surface rounded-3xl p-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold mb-4 text-blue-800">
+                        <i class="fas fa-certificate mr-3"></i>Certifications & Badges
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto"></div>
+                </div>
+                
+                <!-- Certifications -->
+                <div class="mb-12">
+                    <h3 class="text-3xl font-bold text-blue-700 mb-8 text-center">
+                        <i class="fas fa-award mr-2"></i>Certifications
+                    </h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Data Visualization using Microsoft Excel', 'Microsoft Excel certification focusing on advanced data visualization techniques, charts, and dashboard creation.')">
+                            <i class="fas fa-chart-bar text-3xl text-green-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Data Visualization using Microsoft Excel</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Intro to Artificial Intelligence (NPTEL)', 'Comprehensive introduction to AI concepts, machine learning fundamentals, and practical applications in various domains.')">
+                            <i class="fas fa-robot text-3xl text-purple-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Intro to Artificial Intelligence (NPTEL)</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Python Data Structures', 'Advanced Python programming focusing on data structures, algorithms, and efficient coding practices.')">
+                            <i class="fab fa-python text-3xl text-blue-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Python Data Structures</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Mathematics for Machine Learning', 'Mathematical foundations essential for machine learning including linear algebra, calculus, and statistics.')">
+                            <i class="fas fa-calculator text-3xl text-orange-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Mathematics for Machine Learning</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Data Analysis with R Programming', 'Comprehensive R programming course covering data analysis, statistical computing, and data visualization.')">
+                            <i class="fas fa-chart-line text-3xl text-red-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Data Analysis with R Programming</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Relational Database Systems', 'Database design, SQL programming, and database management systems fundamentals.')">
+                            <i class="fas fa-database text-3xl text-teal-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Relational Database Systems</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Guvi Game using Python', 'Python programming certification focusing on game development, object-oriented programming concepts, and interactive application design using Python frameworks.')">
+                            <i class="fab fa-python text-3xl text-blue-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Guvi Game using Python</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('HTML5 Certification', 'Comprehensive HTML5 certification covering semantic markup, multimedia integration, form validation, and modern web development standards.')">
+                            <i class="fas fa-code text-3xl text-orange-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">HTML5</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Android Fundamentals with Capstone Project', 'Complete Android development certification including mobile app architecture, UI/UX design, database integration, and hands-on capstone project implementation.')">
+                            <i class="fas fa-mobile-alt text-3xl text-green-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Android Fundamentals with Capstone Project</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Digital Marketing by Google', 'Google Digital Marketing certification covering SEO, SEM, social media marketing, analytics, and digital advertising strategies for business growth.')">
+                            <i class="fas fa-bullhorn text-3xl text-red-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Digital Marketing by Google</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Intro to AI by IBM', 'IBM Artificial Intelligence fundamentals certification covering machine learning concepts, AI applications, cognitive computing, and Watson AI platform integration.')">
+                            <i class="fas fa-robot text-3xl text-purple-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Intro to AI by IBM</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Intro to CSS3', 'Advanced CSS3 certification covering responsive design, animations, flexbox, grid layout, and modern styling techniques for web development.')">
+                            <i class="fas fa-paint-brush text-3xl text-pink-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Intro to CSS3</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Data Visualization in PowerPoint', 'Microsoft PowerPoint data visualization certification focusing on creating impactful presentations, charts, infographics, and business intelligence dashboards.')">
+                            <i class="fas fa-chart-line text-3xl text-blue-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Data Visualization in PowerPoint</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                        <div class="shallow-water p-6 rounded-xl hover-lift transition-all cursor-pointer certification-card" onclick="openCertificationModal('Cambridge B2 English Certification', 'Cambridge B2 First Certificate in English demonstrating upper-intermediate English proficiency in reading, writing, listening, speaking, and grammar.')">
+                            <i class="fas fa-language text-3xl text-indigo-600 mb-3"></i>
+                            <h4 class="font-semibold text-gray-800">Cambridge B2</h4>
+                            <p class="text-sm text-gray-600 mt-2">Click to view details</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges -->
+                <div>
+                    <h3 class="text-3xl font-bold text-blue-700 mb-8 text-center">
+                        <i class="fas fa-medal mr-2"></i>Recent Badges (2025)
+                    </h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="underwater-cave p-6 rounded-xl text-center hover-lift transition-all cursor-pointer badge-card transform hover:scale-105" onclick="openCertificationModal('Google Cloud GenAI Badge', 'Advanced certification in Google Cloud Generative AI technologies, covering LLM implementation, AI model deployment, and cloud-based AI solutions. Demonstrates expertise in cutting-edge AI technologies and Google Cloud Platform.')">
+                            <i class="fab fa-google text-4xl text-cyan-400 mb-3"></i>
+                            <h4 class="font-semibold text-cyan-300 mb-2">Google Cloud GenAI</h4>
+                            <span class="text-gray-300 text-sm">2025</span>
+                            <p class="text-xs text-cyan-400 mt-2 font-medium">👆 Click to view badge</p>
+                        </div>
+                        <div class="coral-reef p-6 rounded-xl text-center hover-lift transition-all cursor-pointer badge-card transform hover:scale-105" onclick="openCertificationModal('Microsoft AI Skills Fest Badge', 'Comprehensive Microsoft AI certification covering Azure AI services, machine learning pipelines, and AI application development. Showcases proficiency in Microsoft AI ecosystem and Azure cloud technologies.')">
+                            <i class="fab fa-microsoft text-4xl text-orange-600 mb-3"></i>
+                            <h4 class="font-semibold text-orange-800 mb-2">Microsoft AI Skills Fest</h4>
+                            <span class="text-gray-700 text-sm">2025</span>
+                            <p class="text-xs text-orange-600 mt-2 font-medium">👆 Click to view badge</p>
+                        </div>
+                        <div class="kelp-forest p-6 rounded-xl text-center hover-lift transition-all cursor-pointer badge-card transform hover:scale-105" onclick="openCertificationModal('Software Developer Badge (HackerRank)', 'HackerRank Software Developer certification demonstrating strong programming skills, algorithm proficiency, and problem-solving abilities across multiple programming languages including Python, Java, and JavaScript.')">
+                            <i class="fas fa-code text-4xl text-green-700 mb-3"></i>
+                            <h4 class="font-semibold text-green-800 mb-2">Software Developer (HackerRank)</h4>
+                            <span class="text-gray-700 text-sm">2025</span>
+                            <p class="text-xs text-green-700 mt-2 font-medium">👆 Click to view badge</p>
+                        </div>
+                        <div class="ocean-surface p-6 rounded-xl text-center hover-lift transition-all cursor-pointer badge-card transform hover:scale-105" onclick="openCertificationModal('SheFi Scholar Cohort 14 (Web3)', 'Exclusive Web3 and blockchain technology certification from SheFi Scholar program. Covers DeFi, smart contracts, blockchain development, and cryptocurrency technologies in the evolving Web3 ecosystem.')">
+                            <i class="fas fa-globe text-4xl text-purple-600 mb-3"></i>
+                            <h4 class="font-semibold text-purple-700 mb-2">SheFi Scholar Cohort 14 (Web3)</h4>
+                            <span class="text-gray-700 text-sm">2025</span>
+                            <p class="text-xs text-purple-700 mt-2 font-medium">👆 Click to view badge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activities -->
+                <div class="mt-12">
+                    <h3 class="text-3xl font-bold text-blue-700 mb-8 text-center">
+                        <i class="fas fa-trophy mr-2"></i>Activities & Achievements
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="deep-ocean p-6 rounded-xl hover-lift transition-all">
+                            <i class="fas fa-lightbulb text-4xl text-yellow-400 mb-3"></i>
+                            <h4 class="font-semibold text-cyan-300 mb-2">Smart India Hackathon</h4>
+                            <p class="text-gray-300 text-sm">Participated in national-level hackathon focusing on innovative tech solutions</p>
+                        </div>
+                        <div class="coral-reef p-6 rounded-xl hover-lift transition-all">
+                            <i class="fas fa-language text-4xl text-orange-600 mb-3"></i>
+                            <h4 class="font-semibold text-orange-800 mb-2">NLP Workshop</h4>
+                            <p class="text-gray-700 text-sm">Advanced Natural Language Processing workshop and hands-on training</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="shallow-water rounded-3xl p-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-bold mb-4 text-blue-800">
+                        <i class="fas fa-anchor mr-3"></i>Get In Touch
+                    </h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto"></div>
+                    <p class="mt-4 text-gray-700">Let's connect and explore opportunities together</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Contact Form -->
+                    <div class="ocean-surface p-8 rounded-2xl">
+                        <h3 class="text-2xl font-semibold mb-6 text-blue-700">
+                            <i class="fas fa-envelope mr-2"></i>Send a Message
+                        </h3>
+                        <form class="space-y-6" id="contact-form">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Name</label>
+                                <input type="text" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Email</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Message</label>
+                                <textarea rows="5" name="message" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-colors"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="space-y-6">
+                        <div class="underwater-cave p-8 rounded-2xl">
+                            <h3 class="text-xl font-semibold mb-6 text-cyan-300">
+                                <i class="fas fa-info-circle mr-2"></i>Contact Information
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-cyan-400 mr-4 text-xl"></i>
+                                    <a href="mailto:athwikagade1114@gmail.com" class="text-gray-300 hover:text-cyan-300 transition-colors">
+                                        athwikagade1114@gmail.com
+                                    </a>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone text-cyan-400 mr-4 text-xl"></i>
+                                    <span class="text-gray-300">(620) 719-9076</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fab fa-linkedin text-cyan-400 mr-4 text-xl"></i>
+                                    <a href="https://www.linkedin.com/in/athwika/" target="_blank" class="text-gray-300 hover:text-cyan-300 transition-colors">
+                                        linkedin.com/in/athwika
+                                    </a>
+                                </div>
+                                <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fab fa-github text-cyan-400 mr-4 text-xl"></i>
+                                    <a href="https://github.com/AthwikaGade" target="_blank" class="text-gray-300 hover:text-cyan-300 transition-colors">
+                                        github.com/AthwikaGade
+                                    </a>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-university text-cyan-400 mr-4 text-xl"></i>
+                                    <span class="text-gray-300">Pittsburg, KS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="coral-reef p-8 rounded-2xl">
+                            <h3 class="text-xl font-semibold mb-4 text-orange-800">
+                                <i class="fas fa-download mr-2"></i>Download Resume
+                            </h3>
+                            <p class="text-gray-700 mb-4">Get a copy of my detailed resume with all experience and qualifications.</p>
+                            <a href="#" class="inline-block bg-gradient-to-r from-orange-400 to-red-500 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all">
+                                <i class="fas fa-file-pdf mr-2"></i>Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top" class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 text-white rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all opacity-0 pointer-events-none z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Certification Modal -->
+    <div id="certification-modal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black bg-opacity-75 backdrop-blur-sm" onclick="closeCertificationModal()"></div>
+        <div class="fixed inset-0 flex items-center justify-center p-4">
+            <div class="ocean-surface rounded-2xl p-8 max-w-2xl w-full mx-4 transform transition-all">
+                <div class="flex justify-between items-start mb-6">
+                    <h3 id="modal-title" class="text-2xl font-bold text-blue-800"></h3>
+                    <button onclick="closeCertificationModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="text-gray-700 mb-6 leading-relaxed"></div>
+                
+                <!-- Certificate/Badge Preview Area -->
+                <div class="bg-gradient-to-r from-blue-100 to-cyan-100 p-6 rounded-lg mb-6 border-2 border-blue-200">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="relative">
+                            <i id="preview-icon" class="fas fa-certificate text-6xl text-blue-600"></i>
+                            <div class="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="preview-title" class="text-center text-gray-800 font-semibold text-lg mb-2">Official Certificate</p>
+                    <p class="text-center text-sm text-gray-600 mb-4">This is a placeholder for the actual certificate or badge. In a real implementation, you would display the PDF, image, or digital badge here.</p>
+                    
+                    <!-- Badge Preview for Digital Badges -->
+                    <div id="badge-preview" class="hidden">
+                        <div class="bg-white p-4 rounded-lg border-2 border-yellow-300 mb-4 shadow-lg">
+                            <div class="flex items-center justify-center mb-3">
+                                <div class="relative">
+                                    <i class="fas fa-medal text-5xl text-yellow-500"></i>
+                                    <div class="absolute -top-1 -right-1 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-star text-white text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-center font-bold text-gray-700 mb-1">Verified Digital Badge</p>
+                            <p class="text-center text-xs text-gray-500">Blockchain-verified achievement</p>
+                            <div class="mt-3 flex justify-center">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                    ✓ Verified Credential
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certificate Preview for Traditional Certificates -->
+                    <div id="cert-preview" class="hidden">
+                        <div class="bg-white p-4 rounded-lg border-2 border-blue-300 mb-4 shadow-lg">
+                            <div class="flex items-center justify-center mb-3">
+                                <i class="fas fa-scroll text-5xl text-blue-600"></i>
+                            </div>
+                            <p class="text-center font-bold text-gray-700 mb-1">Official Certificate</p>
+                            <p class="text-center text-xs text-gray-500">PDF document available</p>
+                            <div class="mt-3 flex justify-center">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                    📄 Certificate Available
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center space-x-4">
+                    <button onclick="viewCertificate()" class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-6 py-3 rounded-lg hover:shadow-lg transform hover:scale-105 transition-all">
+                        <i class="fas fa-eye mr-2"></i>View Full Certificate
+                    </button>
+                    <button onclick="downloadCertificate()" class="bg-gradient-to-r from-green-500 to-teal-500 text-white px-6 py-3 rounded-lg hover:shadow-lg transform hover:scale-105 transition-all">
+                        <i class="fas fa-download mr-2"></i>Download
+                    </button>
+                    <button onclick="verifyCredential()" class="bg-gradient-to-r from-purple-500 to-indigo-500 text-white px-6 py-3 rounded-lg hover:shadow-lg transform hover:scale-105 transition-all">
+                        <i class="fas fa-shield-alt mr-2"></i>Verify
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animate skill bars on scroll
+        gsap.utils.toArray('.skill-bar').forEach(bar => {
+            gsap.fromTo(bar, 
+                { width: '0%' },
+                {
+                    width: bar.dataset.width + '%',
+                    duration: 2,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: bar,
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        toggleActions: 'play none none reverse'
+                    }
+                }
+            );
+        });
+
+        // Animate sections on scroll
+        gsap.utils.toArray('section').forEach(section => {
+            gsap.fromTo(section.children,
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    stagger: 0.1,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 85%',
+                        end: 'bottom 15%',
+                        toggleActions: 'play none none reverse'
+                    }
+                }
+            );
+        });
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopButton = document.getElementById('scroll-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopButton.style.opacity = '1';
+                scrollTopButton.style.pointerEvents = 'all';
+            } else {
+                scrollTopButton.style.opacity = '0';
+                scrollTopButton.style.pointerEvents = 'none';
+            }
+        });
+
+        scrollTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Enhanced Certification Modal Functions
+        function openCertificationModal(title, description) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-content').textContent = description;
+            
+            const badgePreview = document.getElementById('badge-preview');
+            const certPreview = document.getElementById('cert-preview');
+            const previewTitle = document.getElementById('preview-title');
+            const previewIcon = document.getElementById('preview-icon');
+            
+            // Check if this is a badge or certificate
+            const isBadge = title.toLowerCase().includes('badge') || 
+                           title.toLowerCase().includes('shefi') || 
+                           title.toLowerCase().includes('google cloud') || 
+                           title.toLowerCase().includes('microsoft ai skills') || 
+                           title.toLowerCase().includes('hackerrank');
+            
+            if (isBadge) {
+                // Show badge preview
+                badgePreview.classList.remove('hidden');
+                certPreview.classList.add('hidden');
+                previewTitle.textContent = 'Digital Badge';
+                previewIcon.className = 'fas fa-medal text-6xl text-yellow-500';
+                
+                // Add sparkle effect for badges
+                previewIcon.style.animation = 'pulse 2s infinite';
+            } else {
+                // Show certificate preview
+                badgePreview.classList.add('hidden');
+                certPreview.classList.remove('hidden');
+                previewTitle.textContent = 'Official Certificate';
+                previewIcon.className = 'fas fa-certificate text-6xl text-blue-600';
+                
+                // Remove animation for certificates
+                previewIcon.style.animation = 'none';
+            }
+            
+            document.getElementById('certification-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Add opening animation
+            const modal = document.querySelector('#certification-modal > div:nth-child(2) > div');
+            modal.style.transform = 'scale(0.8) translateY(20px)';
+            modal.style.opacity = '0';
+            
+            setTimeout(() => {
+                modal.style.transform = 'scale(1) translateY(0)';
+                modal.style.opacity = '1';
+                modal.style.transition = 'all 0.3s ease-out';
+            }, 10);
+        }
+
+        function closeCertificationModal() {
+            const modal = document.querySelector('#certification-modal > div:nth-child(2) > div');
+            modal.style.transform = 'scale(0.8) translateY(20px)';
+            modal.style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('certification-modal').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        function viewCertificate() {
+            const title = document.getElementById('modal-title').textContent;
+            if (title.toLowerCase().includes('badge')) {
+                alert(`🏅 Digital Badge Viewer\n\nOpening verified digital badge for: ${title}\n\nThis would display:\n• Interactive badge with verification details\n• Skill breakdown and competencies\n• Blockchain verification link\n• Share to LinkedIn option\n• Badge metadata and issuer information`);
+            } else {
+                alert(`📜 Certificate Viewer\n\nOpening certificate for: ${title}\n\nThis would display:\n• Full PDF certificate in viewer\n• High-resolution downloadable image\n• Certificate verification details\n• Issuer authentication\n• Course/skill completion details`);
+            }
+        }
+
+        function downloadCertificate() {
+            const title = document.getElementById('modal-title').textContent;
+            if (title.toLowerCase().includes('badge')) {
+                alert(`⬇️ Badge Download\n\nDownloading credentials for: ${title}\n\nFiles included:\n• Digital badge image (PNG/SVG)\n• Verification certificate (PDF)\n• Blockchain credential file\n• LinkedIn badge integration file\n• Skill assessment report`);
+            } else {
+                alert(`⬇️ Certificate Download\n\nDownloading: ${title}\n\nFiles included:\n• Official certificate (PDF)\n• High-resolution image (PNG)\n• Verification document\n• Course completion details\n• Skill assessment report`);
+            }
+        }
+
+        function verifyCredential() {
+            const title = document.getElementById('modal-title').textContent;
+            if (title.toLowerCase().includes('google cloud')) {
+                alert(`🔍 Credential Verification\n\nRedirecting to Google Cloud certification verification portal...\n\nVerification will show:\n• Badge authenticity\n• Issue date and expiration\n• Skill assessment scores\n• Google Cloud credential ID\n• Public verification link`);
+            } else if (title.toLowerCase().includes('microsoft')) {
+                alert(`🔍 Credential Verification\n\nRedirecting to Microsoft Learn verification portal...\n\nVerification will show:\n• Badge legitimacy\n• Microsoft certification ID\n• Azure AI skills demonstrated\n• Achievement date\n• Public badge link`);
+            } else if (title.toLowerCase().includes('hackerrank')) {
+                alert(`🔍 Credential Verification\n\nRedirecting to HackerRank verification portal...\n\nVerification will show:\n• Programming skill assessment results\n• Badge authenticity\n• Coding challenge scores\n• Language proficiency levels\n• Public developer profile`);
+            } else if (title.toLowerCase().includes('shefi')) {
+                alert(`🔍 Credential Verification\n\nRedirecting to SheFi Scholar verification portal...\n\nVerification will show:\n• Web3 credential authenticity\n• Blockchain verification\n• DeFi knowledge assessment\n• Smart contract competency\n• Crypto/Web3 skill portfolio`);
+            } else {
+                alert(`🔍 Credential Verification\n\nRedirecting to official verification portal for: ${title}\n\nThis will confirm:\n• Certificate authenticity\n• Issuer verification\n• Achievement date\n• Skill competencies\n• Public verification status`);
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('certification-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCertificationModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCertificationModal();
+            }
+        });
+    </script>
+</body>
+</html>
